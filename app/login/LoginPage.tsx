@@ -44,7 +44,6 @@ function LoginPage() {
     },
   ];
 
-  // Fixed positions that don't change between server and client
   const floatingPositions = [
     { left: "15%", top: "20%", size: "30px", delay: 0 },
     { left: "85%", top: "15%", size: "25px", delay: 1.5 },
@@ -60,7 +59,6 @@ function LoginPage() {
 
   return (
     <div className="relative min-h-screen flex items-center justify-center px-4 py-12 overflow-hidden bg-gradient-to-br from-white via-purple-50/30 to-white">
-      {/* Animated Background Elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 w-80 h-80 bg-[#682793]/10 rounded-full blur-3xl animate-pulse"></div>
         <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-[#9b4dca]/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
