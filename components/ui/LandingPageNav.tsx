@@ -1,9 +1,10 @@
 "use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import React, { useState, useEffect } from "react";
 import { Button } from "./button";
-import { Menu, X } from "lucide-react"; // Make sure to install lucide-react: npm install lucide-react
+import { Menu, X, LogIn } from "lucide-react"; // Added LogIn icon
 
 const LandingPageNav = () => {
   const logoSrc = "/courtechLogo-noBg.png";
@@ -45,7 +46,7 @@ const LandingPageNav = () => {
                 height={40}
                 className="transition-transform group-hover:scale-105"
               />
-              <span className="font-bold text-xl bg-linear-to-r from-[#682793] to-[#9b4dca] bg-clip-text text-transparent">
+              <span className="font-bold text-xl bg-gradient-to-r from-[#682793] to-[#9b4dca] bg-clip-text text-transparent">
                 Courtech
               </span>
             </Link>
@@ -65,10 +66,22 @@ const LandingPageNav = () => {
               ))}
             </ul>
 
-            {/* Desktop CTA Button */}
-            <div className="hidden md:block">
+            {/* Desktop Buttons */}
+            <div className="hidden md:flex items-center gap-3">
+              {/* Login Button */}
               <Link href="/login">
-                <Button className="bg-linear-to-r from-[#682793] to-[#9b4dca] hover:from-[#5a237e] hover:to-[#8a44b5] transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-lg">
+                <Button
+                  variant="outline"
+                  className="border-[#682793] text-[#682793] hover:bg-[#682793] hover:text-white transition-all duration-300"
+                >
+                  <LogIn className="w-4 h-4 mr-2" />
+                  Login
+                </Button>
+              </Link>
+
+              {/* Get Started Button */}
+              <Link href="/signup">
+                <Button className="bg-gradient-to-r from-[#682793] to-[#9b4dca] hover:from-[#5a237e] hover:to-[#8a44b5] transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-lg">
                   Get Started
                 </Button>
               </Link>
@@ -106,13 +119,24 @@ const LandingPageNav = () => {
                 {item.name}
               </Link>
             ))}
-            <div className="pt-4">
-              <Link href="/login" onClick={() => setIsMobileMenuOpen(false)}>
-                <Button className="w-full bg-linear-to-r from-[#682793] to-[#9b4dca] hover:from-[#5a237e] hover:to-[#8a44b5]">
-                  Get Started
-                </Button>
-              </Link>
-            </div>
+
+            {/* Mobile Login Button */}
+            <Link href="/login" onClick={() => setIsMobileMenuOpen(false)}>
+              <Button
+                variant="outline"
+                className="w-full border-[#682793] text-[#682793] hover:bg-[#682793] hover:text-white transition-all duration-300 mb-3"
+              >
+                <LogIn className="w-4 h-4 mr-2" />
+                Login
+              </Button>
+            </Link>
+
+            {/* Mobile Get Started Button */}
+            <Link href="/signup" onClick={() => setIsMobileMenuOpen(false)}>
+              <Button className="w-full bg-gradient-to-r from-[#682793] to-[#9b4dca] hover:from-[#5a237e] hover:to-[#8a44b5]">
+                Get Started
+              </Button>
+            </Link>
           </div>
         </div>
       </nav>
