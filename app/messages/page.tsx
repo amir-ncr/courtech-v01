@@ -325,7 +325,7 @@ export default function MessagesPage() {
             text: messageInput,
             timestamp: new Date(),
             isOwn: true,
-            status: "sent",
+            status: "sent" as const,
           },
           unreadCount: 0,
         };
@@ -341,7 +341,7 @@ export default function MessagesPage() {
         text: messageInput,
         timestamp: new Date(),
         isOwn: true,
-        status: "sent",
+        status: "sent" as const,
       },
       unreadCount: 0,
     });
@@ -382,7 +382,7 @@ export default function MessagesPage() {
             text: randomReply,
             timestamp: new Date(),
             isOwn: false,
-            status: "read",
+            status: "read" as const,
           },
         };
       }
@@ -408,7 +408,7 @@ export default function MessagesPage() {
             text: randomReply,
             timestamp: new Date(),
             isOwn: false,
-            status: "read",
+            status: "read" as const,
           },
         };
       });
