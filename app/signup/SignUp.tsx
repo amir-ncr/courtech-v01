@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -18,6 +18,7 @@ import {
   Check,
   AlertCircle,
 } from "lucide-react";
+import { signup } from "../../lib/supabase/actions";
 
 function SignupPage() {
   const Logo = "/courtechLogo-noBg.png";
@@ -29,33 +30,31 @@ function SignupPage() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [acceptTerms, setAcceptTerms] = useState(false);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (password !== confirmPassword) {
-      alert("Passwords don't match!");
+      setError("Passwords don't match!");
       return;
     }
     if (!acceptTerms) {
-      alert("Please accept the terms and conditions");
+      setError("Please accept the terms and conditions");
       return;
     }
-    setIsLoading(true);
-    // Add your signup logic here
-    setTimeout(() => setIsLoading(false), 1500);
-  };
 
-  const handleGoogleSignUp = async () => {
-    setIsGoogleLoading(true);
-    // Add your Google OAuth logic here
-    // Example: window.location.href = "your-google-oauth-url"
-    setTimeout(() => setIsGoogleLoading(false), 1500);
+    setIsLoading(true);
+    setError(null);
+
+    const formData = new FormData(e.currentTarget as HTMLFormElement);
+    const result = await signup(formData);
+
+    if (result?.error) {
+      setError(result.error);
+      setIsLoading(false);
+    }
+    // Success: server action redirects automatically to /feed
   };
 
   const floatingPositions = [
@@ -90,12 +89,8 @@ function SignupPage() {
     return "bg-green-500";
   };
 
-  if (!mounted) {
-    return null;
-  }
-
   return (
-    <div className="relative min-h-screen flex items-center justify-center px-4 py-12 overflow-hidden bg-gradient-to-br from-white via-purple-50/30 to-white">
+    <div className="relative min-h-screen flex items-center justify-center px-4 py-12 overflow-hidden bg-linear-to-br from-white via-purple-50/30 to-white">
       {/* Animated Background Elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 w-80 h-80 bg-[#682793]/10 rounded-full blur-3xl animate-pulse"></div>
@@ -140,7 +135,7 @@ function SignupPage() {
         transition={{ duration: 0.6 }}
         className="relative w-full max-w-md"
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-[#682793] to-[#9b4dca] rounded-2xl blur-xl opacity-20"></div>
+        <div className="absolute inset-0 bg-linear-to-r from-[#682793] to-[#9b4dca] rounded-2xl blur-xl opacity-20"></div>
 
         <div className="relative bg-white/80 backdrop-blur-sm rounded-2xl border border-gray-100 shadow-2xl p-8 md:p-10">
           {/* Logo Section */}
@@ -151,7 +146,7 @@ function SignupPage() {
             className="flex flex-col items-center"
           >
             <div className="relative group">
-              <div className="absolute inset-0 bg-gradient-to-r from-[#682793] to-[#9b4dca] rounded-2xl blur-lg opacity-0 group-hover:opacity-30 transition-opacity duration-300"></div>
+              <div className="absolute inset-0 bg-linear-to-r from-[#682793] to-[#9b4dca] rounded-2xl blur-lg opacity-0 group-hover:opacity-30 transition-opacity duration-300"></div>
               <div className="relative w-20 h-20 rounded-2xl bg-white flex items-center justify-center shadow-lg overflow-hidden p-2">
                 <Image
                   src={Logo}
@@ -163,7 +158,7 @@ function SignupPage() {
               </div>
             </div>
 
-            <h1 className="mt-5 text-3xl font-bold bg-gradient-to-r from-[#682793] to-[#9b4dca] bg-clip-text text-transparent">
+            <h1 className="mt-5 text-3xl font-bold bg-linear-to-r from-[#682793] to-[#9b4dca] bg-clip-text text-transparent">
               Create an account
             </h1>
 
@@ -174,6 +169,18 @@ function SignupPage() {
 
           {/* Form */}
           <form onSubmit={handleSubmit} className="mt-8 space-y-4">
+            {/* Error display */}
+            {error && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm flex items-center gap-2"
+              >
+                <AlertCircle className="w-4 h-4" />
+                {error}
+              </motion.div>
+            )}
+
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -186,6 +193,7 @@ function SignupPage() {
               </label>
               <Input
                 type="text"
+                name="name"
                 placeholder="Med Amir Ncr"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -206,6 +214,7 @@ function SignupPage() {
               </label>
               <Input
                 type="email"
+                name="email"
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -227,6 +236,7 @@ function SignupPage() {
               <div className="relative">
                 <Input
                   type={showPassword ? "text" : "password"}
+                  name="password"
                   placeholder="Create a password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -355,7 +365,7 @@ function SignupPage() {
                 type="submit"
                 size={"lg"}
                 disabled={isLoading}
-                className="w-full bg-gradient-to-r from-[#682793] to-[#9b4dca] hover:from-[#5a237e] hover:to-[#8a44b5] text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02] group"
+                className="w-full bg-linear-to-r from-[#682793] to-[#9b4dca] hover:from-[#5a237e] hover:to-[#8a44b5] text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02] group"
               >
                 {isLoading ? (
                   <div className="flex items-center gap-2">
@@ -379,9 +389,9 @@ function SignupPage() {
             transition={{ duration: 0.5, delay: 0.5 }}
             className="my-6 flex items-center gap-3"
           >
-            <div className="h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent flex-1" />
+            <div className="h-px bg-linear-to-r from-transparent via-gray-300 to-transparent flex-1" />
             <span className="text-xs text-gray-400">OR SIGN UP WITH</span>
-            <div className="h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent flex-1" />
+            <div className="h-px bg-linear-to-r from-transparent via-gray-300 to-transparent flex-1" />
           </motion.div>
 
           {/* Google Sign Up Button */}
@@ -391,7 +401,7 @@ function SignupPage() {
             transition={{ duration: 0.5, delay: 0.6 }}
           >
             <motion.button
-              onClick={handleGoogleSignUp}
+              onClick={() => setIsGoogleLoading(true)}
               disabled={isGoogleLoading}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}

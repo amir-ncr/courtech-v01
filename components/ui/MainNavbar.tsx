@@ -1,5 +1,5 @@
 "use client";
-
+import { logout } from "../../lib/supabase/actions";
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -65,13 +65,13 @@ export default function MainNavbar() {
       {/* Sidebar - fixed height, no scroll */}
       <aside
         className={`
-          fixed left-0 top-0 h-screen w-72 bg-gradient-to-b from-white via-purple-50/30 to-white 
+          fixed left-0 top-0 h-screen w-72 bg-linear-to-b from-white via-purple-50/30 to-white 
           border-r border-gray-200 flex flex-col justify-between transition-all duration-300 z-40
           ${isMobileMenuOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}
         `}
       >
         {/* Decorative top bar */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#682793] via-[#9b4dca] to-[#682793]"></div>
+        <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-[#682793] via-[#9b4dca] to-[#682793]"></div>
 
         <div className="flex flex-col h-full">
           {/* Logo */}
@@ -87,7 +87,7 @@ export default function MainNavbar() {
                 />
               </div>
               <div>
-                <span className="text-lg font-bold bg-gradient-to-r from-[#682793] to-[#9b4dca] bg-clip-text text-transparent block leading-tight">
+                <span className="text-lg font-bold bg-linear-to-r from-[#682793] to-[#9b4dca] bg-clip-text text-transparent block leading-tight">
                   Courtech
                 </span>
                 <span className="text-[10px] text-gray-400">
@@ -144,7 +144,7 @@ export default function MainNavbar() {
                         flex items-center justify-between rounded-lg px-3 py-2 transition-all duration-300
                         ${
                           active
-                            ? "bg-gradient-to-r from-[#682793]/10 to-[#9b4dca]/10 text-[#682793] shadow-sm"
+                            ? "bg-linear-to-r from-[#682793]/10 to-[#9b4dca]/10 text-[#682793] shadow-sm"
                             : "text-gray-600 hover:bg-gray-50 hover:text-[#682793]"
                         }
                       `}
@@ -155,7 +155,7 @@ export default function MainNavbar() {
                             p-1 rounded-md transition-all duration-300
                             ${
                               active
-                                ? "bg-gradient-to-r from-[#682793] to-[#9b4dca] text-white"
+                                ? "bg-linear-to-r from-[#682793] to-[#9b4dca] text-white"
                                 : "text-gray-400 group-hover:text-[#682793]"
                             }
                           `}
@@ -169,7 +169,7 @@ export default function MainNavbar() {
                       {active ? (
                         <motion.div
                           layoutId="active-nav"
-                          className="w-1 h-5 bg-gradient-to-r from-[#682793] to-[#9b4dca] rounded-full"
+                          className="w-1 h-5 bg-linear-to-r from-[#682793] to-[#9b4dca] rounded-full"
                         />
                       ) : (
                         <ChevronRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-all duration-300" />
@@ -182,18 +182,22 @@ export default function MainNavbar() {
           </nav>
 
           {/* Logout button */}
+          {/* Logout button */}
           <div className="p-4 border-t border-gray-100">
-            <motion.button
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.7 }}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="w-full flex items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-100 transition-all duration-300 group"
-            >
-              <LogOut className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-              Logout
-            </motion.button>
+            <form action={logout}>
+              <motion.button
+                type="submit"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.7 }}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="w-full flex items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-100 transition-all duration-300 group"
+              >
+                <LogOut className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                Logout
+              </motion.button>
+            </form>
           </div>
         </div>
       </aside>
