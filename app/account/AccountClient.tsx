@@ -78,7 +78,7 @@ const userPosts = [
   {
     id: 3,
     user: {
-      name: "Mohamed Amir",
+      name: "Mohamed Amir Necer",
       role: "Frontend Developer",
       avatar: "/avatar.png",
     },
